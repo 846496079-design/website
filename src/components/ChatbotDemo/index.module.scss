@@ -10,3 +10,11 @@
   flex-grow: 1;
   border: none;
 }
+
+@media screen and (max-width: 768px) {
+  .chatbotDemo {
+    min-height: auto;
+    height: auto;
+    max-height: 70vh;
+  }
+}
