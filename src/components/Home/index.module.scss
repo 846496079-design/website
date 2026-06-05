@@ -1104,6 +1104,16 @@
           .button {
             margin-right: 0;
             margin-top: 24px;
+
+            .buttonShadow {
+              padding: 10px 24px;
+              justify-content: center;
+
+              .text5 {
+                font-size: 16px;
+                line-height: 24px;
+              }
+            }
           }
         }
       }
@@ -1181,6 +1191,12 @@
             .frame16 {
               margin-right: 20px;
               margin-left: 20px;
+              padding: 10px 24px;
+              justify-content: center;
+
+              .dowNload {
+                font-size: 11px;
+              }
             }
           }
         }
@@ -1213,6 +1229,22 @@
       .container12 {
         height: auto;
         flex-direction: column;
+
+        .background2,
+        .background3,
+        .background4 {
+          width: 100%;
+          max-width: 100%;
+          flex: 0 0 100%;
+        }
+
+        .container9,
+        .container11 {
+          margin-right: 0;
+          margin-left: 0;
+          width: 100%;
+          align-items: center;
+        }
       }
     }
 
