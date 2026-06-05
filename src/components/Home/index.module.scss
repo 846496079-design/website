@@ -1040,3 +1040,184 @@
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .frame23 {
+    .text6 {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    .main {
+      padding: 20px;
+      row-gap: 24px;
+
+      .frame5 {
+        flex-direction: column;
+        padding: 24px;
+        column-gap: 20px;
+        row-gap: 20px;
+
+        .professionalPortrait {
+          width: 180px;
+          height: 167px;
+          background-position: -25px 2px;
+        }
+
+        .frame4 {
+          align-items: center;
+          padding-top: 0;
+          width: 100%;
+
+          .frame2 {
+            align-items: center;
+            width: 100%;
+
+            .frame {
+              width: 100%;
+              justify-content: center;
+
+              .text {
+                width: auto;
+                font-size: 36px;
+              }
+
+              .text2 {
+                width: auto;
+                padding-left: 12px;
+                padding-right: 12px;
+              }
+            }
+          }
+
+          .text3 {
+            width: 100%;
+            text-align: center;
+          }
+
+          .frame3 {
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+          }
+
+          .button {
+            margin-right: 0;
+            margin-top: 24px;
+          }
+        }
+      }
+
+      .demo {
+        padding: 24px;
+
+        .title {
+          font-size: 24px;
+          line-height: 32px;
+        }
+
+        .frame6 {
+          .text7 {
+            font-size: 14px;
+            line-height: 22px;
+          }
+        }
+
+        .frame18 {
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+
+          .arrowRight {
+            display: none;
+          }
+
+          .frame10 {
+            width: 100%;
+            max-width: 360px;
+            padding-left: 12px;
+            padding-right: 12px;
+
+            .frame8 {
+              width: 100%;
+            }
+
+            .container2 {
+              width: 100%;
+              padding-right: 12px;
+              margin-right: 0;
+
+              .text14 {
+                width: 100%;
+              }
+
+              .frame22 {
+                right: 12px;
+                left: auto;
+              }
+            }
+          }
+
+          .frame13 {
+            width: 100%;
+            max-width: 360px;
+
+            .frame11 {
+              padding: 0;
+            }
+
+            .container3 {
+              left: 16px;
+              right: 16px;
+              width: auto;
+            }
+          }
+
+          .frame17 {
+            width: 100%;
+            max-width: 360px;
+
+            .frame16 {
+              margin-right: 20px;
+              margin-left: 20px;
+            }
+          }
+        }
+
+        .container7 {
+          padding: 24px;
+
+          .noticeIcon {
+            right: 20px;
+
+            .noticeText {
+              font-size: 11px;
+            }
+
+            .noticeTooltip {
+              width: 280px;
+            }
+          }
+        }
+
+        .container6 {
+          padding: 24px;
+        }
+      }
+    }
+
+    .frame21 {
+      padding: 24px;
+
+      .container12 {
+        height: auto;
+        flex-direction: column;
+      }
+    }
+
+    .container13 {
+      padding: 24px;
+    }
+  }
+}
