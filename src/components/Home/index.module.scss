@@ -1240,24 +1240,33 @@
           flex: 0 0 100%;
           flex-direction: column;
           align-items: center;
+          justify-content: center;
           row-gap: 12px;
           padding: 24px;
-        }
 
-        .container9,
-        .container11 {
-          margin-right: 0;
-          margin-left: 0;
-          width: 100%;
-          align-items: center;
-          flex-direction: column;
-          row-gap: 8px;
+          .container9,
+          .container11 {
+            margin-right: 0;
+            margin-left: 0;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            row-gap: 8px;
 
-          .text20,
-          .text21,
-          .link846496079QqCom {
+            .text20,
+            .text21,
+            .link846496079QqCom {
+              width: 100%;
+              text-align: center;
+              margin: 0;
+            }
+          }
+
+          .text22 {
             width: 100%;
             text-align: center;
+            margin: 0;
           }
         }
       }
