@@ -1238,7 +1238,10 @@
           width: 100%;
           max-width: 100%;
           flex: 0 0 100%;
+          flex-direction: column;
           align-items: center;
+          row-gap: 12px;
+          padding: 24px;
         }
 
         .container9,
@@ -1247,6 +1250,8 @@
           margin-left: 0;
           width: 100%;
           align-items: center;
+          flex-direction: column;
+          row-gap: 8px;
 
           .text20,
           .text21,
