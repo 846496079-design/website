@@ -13,8 +13,12 @@
 
 @media screen and (max-width: 768px) {
   .chatbotDemo {
-    min-height: 500px;
-    height: auto;
-    max-height: 85vh;
+    min-height: 700px;
+    height: 700px;
+    max-height: none;
+  }
+  
+  .iframe {
+    height: 100%;
   }
 }
