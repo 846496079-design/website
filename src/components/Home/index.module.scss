@@ -1225,10 +1225,12 @@
 
     .frame21 {
       padding: 24px;
+      align-items: center;
 
       .container12 {
         height: auto;
         flex-direction: column;
+        align-items: center;
 
         .background2,
         .background3,
@@ -1236,6 +1238,7 @@
           width: 100%;
           max-width: 100%;
           flex: 0 0 100%;
+          align-items: center;
         }
 
         .container9,
@@ -1244,6 +1247,13 @@
           margin-left: 0;
           width: 100%;
           align-items: center;
+
+          .text20,
+          .text21,
+          .link846496079QqCom {
+            width: 100%;
+            text-align: center;
+          }
         }
       }
     }
