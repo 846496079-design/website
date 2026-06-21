@@ -1,0 +1,419 @@
+// 智能问数Demo样式 - 与智能客服Demo保持一致
+.biProject {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+
+  .projectHeader {
+    text-align: center;
+    margin-bottom: 16px;
+
+    .projectTitle {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1b1c1a;
+      margin: 0 0 8px 0;
+      font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+      line-height: 38px;
+    }
+
+    .projectDesc {
+      font-size: 16px;
+      color: #5f5e5e;
+      margin: 0;
+      font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+      line-height: 26px;
+    }
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .sectionHeader {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #fbf9f6;
+      padding: 36px;
+    }
+
+    .sectionTitle {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1b1c1a;
+      margin: 0;
+      font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+      line-height: 38px;
+      text-align: center;
+      padding: 36px;
+      background: #fbf9f6;
+    }
+
+    .cardsContainer {
+      display: flex;
+      align-items: stretch;
+      padding: 20px;
+      gap: 24px;
+      justify-content: center;
+
+      .arrow {
+        margin-top: auto;
+        margin-bottom: auto;
+        width: 34px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        border: 2px solid #efeeeb;
+        border-radius: 100px 100px 16px 16px;
+        box-shadow: 0px 1px 2px 0px #0000000d;
+        background: #ffffff;
+        padding: 16px;
+        width: 550px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-origin: center bottom;
+
+        &:hover {
+          transform: translateY(-8px) scale(1.02);
+          box-shadow: 0px 12px 24px -4px rgba(159, 60, 5, 0.15), 0px 4px 8px -2px rgba(159, 60, 5, 0.1);
+          border-color: #9f3c05;
+        }
+
+        &:active {
+          transform: translateY(-4px) scale(0.98);
+        }
+
+        .cardHeader {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 100%;
+
+          .iconWrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            background: #ffdbce;
+            width: 60px;
+            height: 60px;
+
+            .icon {
+              width: 33px;
+              height: 33px;
+            }
+          }
+
+          .cardTitle {
+            padding: 12px 0 0;
+            text-align: center;
+            line-height: 28px;
+            color: #9f3c05;
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+          }
+        }
+
+        .cardSubtitle {
+          margin: 16px 0 0;
+          line-height: 26px;
+          color: #9f3c05;
+          font-size: 16px;
+          text-align: center;
+          width: 100%;
+
+          .label {
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+          }
+
+          .highlight {
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+            font-weight: 700;
+          }
+        }
+
+        .cardBottomCenter {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          margin-top: 24px;
+          margin-bottom: 16px;
+          gap: 16px;
+          width: 100%;
+        }
+
+        .cardSubtitleCenter {
+          margin: 0;
+          line-height: 26px;
+          letter-spacing: 0;
+          color: #000000;
+          font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+          font-size: 16px;
+          font-weight: 700;
+          text-align: center;
+          width: 100%;
+        }
+
+        .cardContent {
+          position: relative;
+          margin-top: 16px;
+          width: 100%;
+
+          .cardText {
+            width: 100%;
+            line-height: 22px;
+            color: #57423a;
+            font-size: 14px;
+            margin: 3px 0;
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+
+            .bold {
+              font-weight: 700;
+            }
+          }
+        }
+
+        .cardContentCenter {
+          position: relative;
+          margin-top: 28px;
+          margin-bottom: 28px;
+          padding: 0 12px;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+
+          .listItem {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 24px;
+            color: #57423a;
+            font-size: 14px;
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+            margin: 5px 0;
+            width: 100%;
+
+            .checkIcon {
+              width: 17px;
+              height: 17px;
+              flex-shrink: 0;
+            }
+          }
+        }
+
+        .downloadBtn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          margin: 24px auto 0;
+          border-radius: 8px;
+          box-shadow: 0px 1px 2px 0px #0000000d;
+          background: #9f3c05;
+          padding: 12px 32px;
+          cursor: pointer;
+          transition: transform 0.2s;
+
+          &:hover {
+            transform: scale(1.02);
+          }
+
+          .downloadText {
+            line-height: 12px;
+            letter-spacing: 1.2px;
+            color: #ffffff;
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+          }
+
+          .downloadIcon {
+            width: 14px;
+            height: 14px;
+          }
+        }
+
+        .cardBadge {
+          position: absolute;
+          top: 14px;
+          left: 8px;
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background: #a33800;
+          border: 4px solid #f9f9ff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #ffffff;
+          font-size: 14px;
+          font-weight: 700;
+          font-family: Inter, "PingFang SC", sans-serif;
+        }
+      }
+    }
+  }
+
+  // 占位符样式
+  .placeholderContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: #fafafa;
+    border: 2px dashed #e0e0e0;
+    border-radius: 12px;
+    margin: 20px;
+
+    .placeholderIcon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .placeholderText {
+      font-size: 18px;
+      font-weight: 600;
+      color: #666666;
+      margin: 0 0 8px 0;
+      font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+    }
+
+    .placeholderSubtext {
+      font-size: 14px;
+      color: #999999;
+      margin: 0;
+      font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+    }
+  }
+
+  .noticeIcon {
+    position: absolute;
+    right: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+
+    svg {
+      display: block;
+    }
+
+    &:hover .noticeTooltip {
+      display: block;
+    }
+  }
+
+  .noticeText {
+    font-size: 12px;
+    line-height: 16px;
+    color: #e74c3c;
+    font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  }
+
+  .noticeTooltip {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 8px;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    box-shadow: 0px 4px 12px 0px #00000014;
+    padding: 12px 16px;
+    width: 320px;
+    z-index: 100;
+
+    p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #595959;
+      margin: 0;
+
+      &:not(:last-child) {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  .demoIframe {
+    width: 100%;
+    height: 1090px;
+    border: 1px solid #efeeeb;
+    border-radius: 12px;
+    box-shadow: 0px 1px 2px 0px #0000000d;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .biProject {
+    .projectHeader {
+      .projectTitle {
+        font-size: 24px;
+        line-height: 32px;
+      }
+
+      .projectDesc {
+        font-size: 14px;
+        line-height: 22px;
+      }
+    }
+
+    .section {
+      .sectionTitle {
+        font-size: 24px;
+        line-height: 32px;
+        padding: 24px;
+      }
+
+      .cardsContainer {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+
+        .arrowPlaceholder {
+          display: none;
+        }
+
+        .card {
+          width: 100%;
+          max-width: 360px;
+        }
+      }
+
+      .demoIframe {
+        height: 500px;
+      }
+    }
+
+    .noticeIcon {
+      right: 20px;
+
+      .noticeText {
+        font-size: 11px;
+      }
+
+      .noticeTooltip {
+        width: 280px;
+      }
+    }
+  }
+}

@@ -56,7 +56,7 @@
       background: #ffffff;
       padding: 47px;
       width: 100%;
-      max-width: 1092px;
+      max-width: 1250px;
       cursor: default;
 
       .professionalPortrait {
@@ -232,7 +232,7 @@
       padding: 48px;
       row-gap: 30px;
       width: 100%;
-      max-width: 1092px;
+      max-width: 1250px;
 
       .title {
         line-height: 38px;
@@ -241,6 +241,179 @@
         font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
         font-size: 32px;
         font-weight: 700;
+      }
+
+      .portfolioHeader {
+        text-align: center;
+        margin-bottom: 8px;
+
+        .portfolioTitle {
+          font-size: 32px;
+          font-weight: 700;
+          color: #1b1c1a;
+          margin: 0 0 8px 0;
+          font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+          line-height: 38px;
+        }
+
+        .portfolioSubtitle {
+          font-size: 16px;
+          color: #5f5e5e;
+          margin: 0;
+          font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+          line-height: 26px;
+        }
+      }
+
+      .tabsContainer {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        width: 100%;
+
+        .tab {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 16px 32px;
+          border: 2px solid #efeeeb;
+          border-radius: 12px;
+          background: #ffffff;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          flex: 1;
+          min-width: 200px;
+          max-width: 280px;
+
+          &:hover {
+            border-color: #9f3c05;
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 12px rgba(159, 60, 5, 0.1);
+          }
+
+          .tabLabel {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1b1c1a;
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+            line-height: 24px;
+          }
+
+          .tabSubtitle {
+            font-size: 12px;
+            color: #5f5e5e;
+            font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+            line-height: 18px;
+          }
+        }
+
+        .tabActive {
+          border-color: #9f3c05;
+          background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+          box-shadow: 0px 4px 16px rgba(159, 60, 5, 0.15);
+
+          .tabLabel {
+            color: #9f3c05;
+          }
+        }
+      }
+
+      .projectContent {
+        width: 100%;
+        min-height: 200px;
+      }
+
+      .projectContentEnter {
+        animation: fadeInUp 0.4s ease-out forwards;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .comingSoon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 40px;
+        background: #ffffff;
+        border: 1px solid #efeeeb;
+        border-radius: 8px;
+        text-align: center;
+
+        .comingSoonIcon {
+          margin-bottom: 24px;
+        }
+
+        .comingSoonTitle {
+          font-size: 24px;
+          font-weight: 600;
+          color: #1b1c1a;
+          margin: 0 0 12px 0;
+          font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+        }
+
+        .comingSoonText {
+          font-size: 16px;
+          color: #5f5e5e;
+          margin: 0;
+          font-family: "Work Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+        }
+      }
+
+      /* 浮动返回顶部按钮 */
+      .backTopBtn {
+        position: fixed;
+        right: 24px;
+        bottom: 60px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #9f3c05;
+        border: none;
+        box-shadow: 0px 4px 12px rgba(159, 60, 5, 0.3);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.3s ease;
+
+        &:hover {
+          background: #a33800;
+          transform: translateY(-2px);
+          box-shadow: 0px 6px 16px rgba(159, 60, 5, 0.4);
+        }
+
+        &:active {
+          transform: scale(0.95);
+        }
+
+        svg {
+          display: block;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       .frame6 {
@@ -1124,6 +1297,33 @@
         .title {
           font-size: 24px;
           line-height: 32px;
+        }
+
+        .portfolioHeader {
+          .portfolioTitle {
+            font-size: 24px;
+            line-height: 32px;
+          }
+
+          .portfolioSubtitle {
+            font-size: 14px;
+            line-height: 22px;
+          }
+        }
+
+        .tabsContainer {
+          .tab {
+            padding: 12px 20px;
+            min-width: 140px;
+
+            .tabLabel {
+              font-size: 14px;
+            }
+
+            .tabSubtitle {
+              font-size: 11px;
+            }
+          }
         }
 
         .frame6 {

@@ -1,21 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styles from './index.module.scss';
-import ChatbotDemo from '../ChatbotDemo';
-import DemoVideo from '../DemoVideo';
-import icon0nygsr7 from '../../images/mp1nheeo-0nygsr7.svg';
-import icon922fel9 from '../../images/mp1nheeo-922fel9.svg';
-import iconp85g2ef from '../../images/mp1nheeo-p85g2ef.svg';
-import iconnv4u5wu from '../../images/mp1nheeo-nv4u5wu.svg';
-import iconmj200ct from '../../images/mp1nheeo-mj200ct.svg';
-import iconi6h9k9t from '../../images/mp1nheeo-i6h9k9t.svg';
-import icon0gulu12 from '../../images/mp1nheeo-0gulu12.svg';
-import iconxa1viis from '../../images/mp1nheeo-xa1viis.svg';
+import ChatbotProject from '../ChatbotProject';
+import BIProject from '../BIProject';
 import iconjtj3ack from '../../images/mp1nheeo-jtj3ack.svg';
 import iconqjqehpe from '../../images/mp1nheeo-qjqehpe.svg';
 import imagehq0fb1b from '../../images/mp1nheet-hq0fb1b.png';
 import portraitImage from '../../images/mp1nhees-3c4g9x6.png';
 
-const Home = ({ onOpenZhiZhu, onOpenPrd }) => {
+// 作品集项目列表
+const portfolioTabs = [
+  { id: 'chatbot', label: '智能客服Demo', subtitle: 'Customer Service Agent' },
+  { id: 'project2', label: '智能问数Demo', subtitle: 'Smart data querying' },
+  { id: 'project3', label: '项目三', subtitle: 'Coming Soon' },
+];
+
+const Home = ({ onOpenZhiZhu, onOpenPrd, onOpenBiModal, onOpenDataInsight, defaultTab = 'chatbot' }) => {
+  const [activeTab, setActiveTab] = useState(defaultTab);
+  const [showBackTop, setShowBackTop] = useState(false);
+  const [animKey, setAnimKey] = useState(0);
   const portraitStyle = {
     backgroundImage: `url(${portraitImage})`,
   };
@@ -27,9 +29,58 @@ const Home = ({ onOpenZhiZhu, onOpenPrd }) => {
     }
   };
 
+  const handleBackToTop = () => {
+    const demoElement = document.querySelector(`.${styles.demo}`);
+    if (demoElement) {
+      demoElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  // 监听滚动事件，显示/隐藏返回顶部按钮
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const demoElement = document.querySelector(`.${styles.demo}`);
+      if (demoElement) {
+        const demoTop = demoElement.offsetTop;
+        setShowBackTop(window.scrollY > demoTop + 100);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // 渲染当前选中的项目内容
+  const renderProjectContent = () => {
+    switch (activeTab) {
+      case 'chatbot':
+        return (
+          <ChatbotProject onOpenZhiZhu={onOpenZhiZhu} onOpenPrd={onOpenPrd} />
+        );
+      case 'project2':
+        return <BIProject onOpenBiModal={onOpenBiModal} onOpenDataInsight={onOpenDataInsight} />;
+      case 'project3':
+        return (
+          <div className={styles.comingSoon}>
+            <div className={styles.comingSoonIcon}>
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" stroke="#9f3c05" strokeWidth="2" fill="none" />
+                <path d="M32 20V36" stroke="#9f3c05" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="32" cy="44" r="2" fill="#9f3c05" />
+              </svg>
+            </div>
+            <h3 className={styles.comingSoonTitle}>项目开发中</h3>
+            <p className={styles.comingSoonText}>敬请期待更多精彩内容</p>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className={styles.frame23}>
       <div className={styles.main}>
+        {/* 个人信息区域 */}
         <div className={styles.frame5}>
           <div className={styles.professionalPortrait} style={portraitStyle}></div>
           <div className={styles.frame4}>
@@ -68,162 +119,39 @@ const Home = ({ onOpenZhiZhu, onOpenPrd }) => {
             </div>
           </div>
         </div>
+
+        {/* 作品集区域 */}
         <div className={styles.demo}>
-          <div className={styles.frame6}>
-            <p className={styles.text6}>Customer Service Agent | 智能客服Demo</p>
-            <p className={styles.text7}>
-              AI驱动的智能客服解决方案，提升效率，优化体验，创造价值。
-            </p>
+          <div className={styles.portfolioHeader}>
+            <h2 className={styles.portfolioTitle}>Portfolio | 作品集</h2>
+            <p className={styles.portfolioSubtitle}>探索我的项目，了解我的工作方式和成果</p>
           </div>
-          <div className={styles.frame18}>
-            <div className={styles.frame10} onClick={onOpenZhiZhu}>
-              <div className={styles.frame8}>
-                <div className={styles.frame7}>
-                  <img
-                    src={icon0nygsr7}
-                    className={styles.container}
-                    alt="逻辑起点"
-                  />
-                </div>
-                <p className={styles.text8}>逻辑起点</p>
-              </div>
-              <p className={styles.text11}>
-                <span className={styles.text9}>核心策略：</span>
-                <span className={styles.text10}>“智猪博弈”</span>
-              </p>
-              <div className={styles.container2}>
-                <p className={styles.text14}>
-                  <span className={styles.text12}>Q：</span>
-                  <span className={styles.text13}>
-                    AI时代，最有性价比的护城河是什么？
-                    <br />
-                  </span>
-                  <span className={styles.text12}>A：</span>
-                  <span className={styles.text13}>
-                    模型？算法？专利？基础设施？
-                    <br />
-                  </span>
-                  <span className={styles.text12}>
-                    B：数据！
-                  </span>
-                  <span className={styles.text13}>
-                    <br />
-                    基于成熟的技术，以
-                  </span>
-                  <span className={styles.text12}>数据的收集和治理</span>
-                  <span className={styles.text13}>
-                    为核心，构建智能客服机器人。
-                  </span>
-                </p>
-                <img
-                  src={icon922fel9}
-                  className={styles.frame22}
-                  alt="装饰"
-                />
-              </div>
-              <div className={styles.frame9}>
-                <div className={styles.overlayShadow}>
-                  <p className={styles.text15}>01</p>
-                </div>
-              </div>
-            </div>
-            <img
-              src={iconp85g2ef}
-              className={styles.arrowRight}
-              alt="箭头"
-            />
-            <div className={styles.frame13} onClick={onOpenPrd}>
-              <div className={styles.frame11}>
-                <div className={styles.background}>
-                  <img
-                    src={iconnv4u5wu}
-                    className={styles.container}
-                    alt="提示词"
-                  />
-                </div>
-                <p className={styles.text16}>提示词</p>
-              </div>
-              <div className={styles.container3}>
-                <p className={styles.text17}>
-                  以数据的收集和治理为核心
-                  <br />
-                  构建支持多轮对话的智能客服Agent
-                  <br />
-                  识别用户意图和情绪状态
-                  <br />
-                  导向具体的业务路由。
-                </p>
-                <img src={iconmj200ct} className={styles.icon} alt="装饰1" />
-                <img src={iconmj200ct} className={styles.icon2} alt="装饰2" />
-                <img src={iconmj200ct} className={styles.icon3} alt="装饰3" />
-                <img src={iconmj200ct} className={styles.icon4} alt="装饰4" />
-              </div>
-              <div className={styles.frame12}>
-                <div className={styles.overlayShadow2}>
-                  <p className={styles.text15}>02</p>
-                </div>
-              </div>
-            </div>
-            <img
-              src={iconi6h9k9t}
-              className={styles.arrowRight}
-              alt="箭头"
-            />
-            <div className={styles.frame17}>
-              <div className={styles.frame15}>
-                <div className={styles.frame14}>
-                  <img
-                    src={icon0gulu12}
-                    className={styles.container4}
-                    alt="PRD"
-                  />
-                </div>
-                <p className={styles.text18}>控制开发的PRD</p>
-                <div className={styles.backgroundBorder}>
-                  <div className={styles.overlayShadow2}>
-                    <p className={styles.text15}>03</p>
-                  </div>
-                </div>
-              </div>
-              <p className={styles.text19}>人工审核，细节把控</p>
-              <div className={styles.frame16} onClick={() => window.open('https://github.com/846496079-design/Chatbot/releases/download/v1.2/PRD.md', '_blank')}>
-                <p className={styles.dowNload}>DOWNLOAD</p>
-                <img
-                  src={iconxa1viis}
-                  className={styles.container5}
-                  alt="下载"
-                />
-              </div>
-            </div>
+
+          {/* 标签页导航 */}
+          <div className={styles.tabsContainer}>
+            {portfolioTabs.map((tab) => (
+              <button
+                key={tab.id}
+                className={`${styles.tab} ${activeTab === tab.id ? styles.tabActive : ''}`}
+                onClick={() => {
+                  setAnimKey(prev => prev + 1);
+                  setActiveTab(tab.id);
+                }}
+              >
+                <span className={styles.tabLabel}>{tab.label}</span>
+                <span className={styles.tabSubtitle}>{tab.subtitle}</span>
+              </button>
+            ))}
           </div>
-          <div className={styles.frame19}>
-            <div className={styles.container6}>
-              <p className={styles.title}>Demo Video | 实操演示</p>
-            </div>
-            <DemoVideo />
-          </div>
-          <div className={styles.frame20}>
-            <div className={styles.container7}>
-              <p className={styles.title}>Interactive Demo | 实操体验</p>
-              <div className={styles.noticeIcon}>
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="10" cy="10" r="9" stroke="#e74c3c" strokeWidth="1.5" fill="none" />
-                  <path d="M10 6V11" stroke="#e74c3c" strokeWidth="1.5" strokeLinecap="round" />
-                  <circle cx="10" cy="14" r="0.75" fill="#e74c3c" />
-                </svg>
-                <span className={styles.noticeText}>使用前请阅读</span>
-                <div className={styles.noticeTooltip}>
-                  <p>由于Demo后端部署采用Render服务</p>
-                  <p>Render 免费服务有 15 分钟无请求会休眠的机制</p>
-                  <p>首次请求可能需要 30-60 秒唤醒服务</p>
-                  <p>如果长时间无响应，可能是服务在休眠，片刻后再试即可</p>
-                </div>
-              </div>
-            </div>
-            <ChatbotDemo />
+
+          {/* 项目内容区域 */}
+          <div className={`${styles.projectContent} ${styles.projectContentEnter}`} key={animKey}>
+            {renderProjectContent()}
           </div>
         </div>
       </div>
+
+      {/* 联系方式区域 */}
       <div className={styles.frame21}>
         <p className={styles.text6}>Get In Touch | 联系我</p>
         <div className={styles.container12}>
@@ -267,11 +195,26 @@ const Home = ({ onOpenZhiZhu, onOpenPrd }) => {
           </div>
         </div>
       </div>
+
+      {/* 页脚 */}
       <div className={styles.container13}>
         <p className={styles.a2026Aiproductmanage}>
           © 2026 AI PRODUCT MANAGER. BUILT WITH WARM MINIMALISM.
         </p>
       </div>
+
+      {/* 浮动返回顶部按钮 */}
+      {showBackTop && (
+        <button
+          className={styles.backTopBtn}
+          onClick={handleBackToTop}
+          aria-label="返回作品集顶部"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5V19M5 12l7-7 7 7" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 };
