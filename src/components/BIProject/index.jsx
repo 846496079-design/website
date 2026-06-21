@@ -109,8 +109,8 @@ const BIProject = ({ onOpenBiModal, onOpenDataInsight }) => {
         </div>
       </div>
 
-      {/* 第二部分：演示视频 */}
-      <div className={styles.section}>
+      {/* 第二部分：演示视频（待添加） */}
+      <div className={styles.section} style={{ display: 'none' }}>
         <div className={styles.sectionHeader}>
           <h3 className={styles.sectionTitle}>Demo Video | 实操演示</h3>
         </div>
